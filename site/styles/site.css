@@ -149,6 +149,7 @@ main { display: block; }
 
 .sub { padding-top: var(--space-2xl); }
 .sub__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-3xl) var(--gap-columns); align-items: end; }
+.sub__grid--top { align-items: start; }
 .sub__grid > h2 { grid-column: 1 / -1; margin-bottom: calc(-1 * var(--space-2xl)); }
 .sub__grid > .list, .sub__grid > .notes, .sub__grid > .uses, .sub__grid > .licence, .sub__grid > .people { grid-column: 1 / -1; }
 .get p { text-align: left; }

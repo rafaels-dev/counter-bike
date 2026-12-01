@@ -135,7 +135,7 @@ export async function DonatePage({ locale, t }: Props) {
     <>
       <Nav locale={locale} t={t} page="donate" />
       <main id="main" className="sub">
-        <div className="container sub__grid">
+        <div className="container sub__grid sub__grid--top">
           <div className="hero__text">
             <h1>{t.donate.title}</h1>
             <p className="lead">{t.donate.lead}</p>
