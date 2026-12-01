@@ -153,6 +153,11 @@ main { display: block; }
 .sub__grid > .list, .sub__grid > .notes, .sub__grid > .uses, .sub__grid > .licence, .sub__grid > .people { grid-column: 1 / -1; }
 .get p { text-align: left; }
 .get p.small { text-align: center; }
+.pix { display: grid; gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
+.pix h2 { font-size: var(--text-2xl); line-height: 1.05; }
+.pix__qr { justify-self: center; width: min(100%, 15rem); background: #fff; }
+.pix__qr svg { display: block; width: 100%; height: auto; }
+.pix__key { display: block; margin-top: var(--space-3xs); color: var(--color-paper); overflow-wrap: anywhere; }
 .licence { justify-items: start; gap: var(--space-lg); padding: var(--space-2xl); }
 .licence { margin-bottom: var(--space-3xl); }
 .licence p { max-width: 65ch; }

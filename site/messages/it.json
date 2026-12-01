@@ -221,6 +221,14 @@
     "lead": "counter.bike è gratuito e resta gratuito. Le donazioni pagano ciò che i volontari non possono dare.",
     "soon": "I canali per le donazioni sono in preparazione. Finché non aprono, il regalo migliore è una clip etichettata della tua strada.",
     "give": "Dona con {channel}",
+    "pix": {
+      "title": "Pix (Brasile)",
+      "text": "Dal Brasile, dona qualsiasi importo con Pix: inquadra il codice con l’app della banca o copialo.",
+      "qr": "Codice QR Pix per donare a counter.bike",
+      "key": "Chiave Pix:",
+      "copy": "Copia il codice Pix",
+      "copied": "Codice copiato"
+    },
     "uses": [
       {
         "title": "Schede grafiche",

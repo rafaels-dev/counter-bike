@@ -1,9 +1,12 @@
+import QRCode from "qrcode";
 import { CONTRIBUTORS } from "@/lib/contributors";
+import { PIX, pixPayload } from "@/lib/pix";
 import { CREDITS } from "@/lib/credits";
 import type { Release } from "@/lib/release";
 import { DONATE, LINKS, type Locale, type Messages, pagePath } from "@/lib/site";
 import { Footer, Nav } from "./Chrome";
 import { Download } from "./Download";
+import { PixCopy } from "./PixCopy";
 
 type Props = { locale: Locale; t: Messages };
 
@@ -125,7 +128,9 @@ export function CreditsPage({ locale, t }: Props) {
 }
 
 /** What a donation pays for and where to give. */
-export function DonatePage({ locale, t }: Props) {
+export async function DonatePage({ locale, t }: Props) {
+  const payload = pixPayload();
+  const qr = await QRCode.toString(payload, { type: "svg", margin: 2, errorCorrectionLevel: "M" });
   return (
     <>
       <Nav locale={locale} t={t} page="donate" />
@@ -145,6 +150,15 @@ export function DonatePage({ locale, t }: Props) {
                 </a>
               ))
             )}
+            <div className="pix">
+              <h2>{t.donate.pix.title}</h2>
+              <p>{t.donate.pix.text}</p>
+              <div className="pix__qr" role="img" aria-label={t.donate.pix.qr} dangerouslySetInnerHTML={{ __html: qr }} />
+              <p className="small">
+                {t.donate.pix.key} <code className="pix__key">{PIX.key}</code>
+              </p>
+              <PixCopy payload={payload} copy={t.donate.pix.copy} copied={t.donate.pix.copied} />
+            </div>
           </div>
           <ul className="rows uses">
             {t.donate.uses.map((use) => (

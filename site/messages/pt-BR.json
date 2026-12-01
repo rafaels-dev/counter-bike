@@ -221,6 +221,14 @@
     "lead": "O counter.bike é gratuito e continua gratuito. As doações pagam o que voluntários não conseguem dar.",
     "soon": "Os canais de doação estão sendo preparados. Até abrirem, o melhor presente é um trecho rotulado da sua rua.",
     "give": "Doar com {channel}",
+    "pix": {
+      "title": "Pix",
+      "text": "Do Brasil, doe qualquer valor pelo Pix: aponte a câmera do app do banco para o código ou copie o código.",
+      "qr": "Código QR do Pix para doar ao counter.bike",
+      "key": "Chave Pix:",
+      "copy": "Copiar código Pix",
+      "copied": "Código copiado"
+    },
     "uses": [
       {
         "title": "Placas de vídeo",

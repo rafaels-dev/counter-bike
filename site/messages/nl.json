@@ -221,6 +221,14 @@
     "lead": "counter.bike is gratis en blijft gratis. Donaties betalen wat vrijwilligers niet kunnen geven.",
     "soon": "De donatiekanalen worden ingericht. Tot ze open zijn, is het mooiste cadeau een gelabelde clip van jouw straat.",
     "give": "Doneer met {channel}",
+    "pix": {
+      "title": "Pix (Brazilië)",
+      "text": "Vanuit Brazilië elk bedrag doneren via Pix: scan de code met je bankapp of kopieer hem.",
+      "qr": "Pix-QR-code om aan counter.bike te doneren",
+      "key": "Pix-sleutel:",
+      "copy": "Pix-code kopiëren",
+      "copied": "Code gekopieerd"
+    },
     "uses": [
       {
         "title": "Videokaarten",

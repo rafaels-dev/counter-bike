@@ -221,6 +221,14 @@
     "lead": "counter.bike est gratuit et le restera. Les dons financent ce que les bénévoles ne peuvent pas donner.",
     "soon": "Les canaux de don sont en préparation. En attendant, le plus beau cadeau est un extrait annoté de votre rue.",
     "give": "Donner avec {channel}",
+    "pix": {
+      "title": "Pix (Brésil)",
+      "text": "Depuis le Brésil, donnez le montant de votre choix par Pix : scannez le code avec l’app de votre banque ou copiez-le.",
+      "qr": "Code QR Pix pour faire un don à counter.bike",
+      "key": "Clé Pix :",
+      "copy": "Copier le code Pix",
+      "copied": "Code copié"
+    },
     "uses": [
       {
         "title": "Cartes graphiques",
