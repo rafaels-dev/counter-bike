@@ -221,6 +221,14 @@
     "lead": "counter.bike ist kostenlos und bleibt es. Spenden bezahlen, was Freiwillige nicht leisten können.",
     "soon": "Die Spendenkanäle werden eingerichtet. Bis sie öffnen, ist der beste Beitrag ein beschrifteter Clip aus Ihrer Straße.",
     "give": "Spenden mit {channel}",
+    "pix": {
+      "title": "Pix (Brasilien)",
+      "text": "Aus Brasilien beliebige Beträge per Pix spenden: den Code mit der Bank-App scannen oder kopieren.",
+      "qr": "Pix-QR-Code für eine Spende an counter.bike",
+      "key": "Pix-Schlüssel:",
+      "copy": "Pix-Code kopieren",
+      "copied": "Code kopiert"
+    },
     "uses": [
       {
         "title": "Grafikkarten",

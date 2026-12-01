@@ -221,6 +221,14 @@
     "lead": "counter.bike er gratis og forbliver gratis. Donationer betaler for det, frivillige ikke kan give.",
     "soon": "Donationskanalerne er ved at blive sat op. Indtil de åbner, er den bedste gave et mærket klip fra din gade.",
     "give": "Doner med {channel}",
+    "pix": {
+      "title": "Pix (Brasilien)",
+      "text": "Fra Brasilien kan du give et valgfrit beløb med Pix: scan koden med din bankapp eller kopiér den.",
+      "qr": "Pix-QR-kode til en donation til counter.bike",
+      "key": "Pix-nøgle:",
+      "copy": "Kopiér Pix-kode",
+      "copied": "Kode kopieret"
+    },
     "uses": [
       {
         "title": "Grafikkort",

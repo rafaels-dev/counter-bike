@@ -38,7 +38,9 @@ Besides the home page, every language has `/download/`, `/contributors/`,
 - **Contributors** (`lib/contributors.ts`): one card per person or group, with a
   square photo or logo from `public/people/` (the initials when there is none).
 - **Donate**: the channels are the `DONATE` list in `lib/site.ts`. While it is
-  empty the page says donations are not open yet.
+  empty the page says donations are not open yet. Below them, Pix for donors in
+  Brazil (`lib/pix.ts`): the QR code is a static BR Code (key, no amount) made
+  at build time with `qrcode`, and the same text goes to the "copy" button.
 
 ## Pictures
 
