@@ -20,17 +20,17 @@ const API = `${REPO.replace("https://github.com/", "https://api.github.com/repos
 
 /** The release known when this was written; used when GitHub cannot be reached. */
 const FALLBACK: Release = {
-  version: "0.0.13",
+  version: "0.0.14",
   date: "2026-12-09",
   assets: (
     [
-      ["windows", "counter-bike-Setup-0.0.13.exe", 151667248],
-      ["macArm", "counter-bike-0.0.13-arm64.dmg", 171534114],
-      ["macIntel", "counter-bike-0.0.13-x64.dmg", 178357017],
-      ["appimage", "counter-bike-0.0.13-x86_64.AppImage", 181052751],
-      ["deb", "counter-bike-0.0.13-amd64.deb", 145247348],
+      ["windows", "counter-bike-Setup-0.0.14.exe", 151688725],
+      ["macArm", "counter-bike-0.0.14-arm64.dmg", 171582271],
+      ["macIntel", "counter-bike-0.0.14-x64.dmg", 178376309],
+      ["appimage", "counter-bike-0.0.14-x86_64.AppImage", 181073367],
+      ["deb", "counter-bike-0.0.14-amd64.deb", 145266508],
     ] as const
-  ).map(([id, name, size]) => ({ id, url: `${REPO}/releases/download/v0.0.13/${name}`, size })),
+  ).map(([id, name, size]) => ({ id, url: `${REPO}/releases/download/v0.0.14/${name}`, size })),
 };
 
 type GitHubRelease = {
