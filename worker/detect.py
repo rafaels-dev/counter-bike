@@ -352,6 +352,16 @@ PREVIEW_COLOR = {"ped": (240, 130, 61), "bike": (98, 191, 47), "car": (32, 123, 
                  "moto": (234, 75, 210), "motion": (147, 154, 160)}
 
 
+def _remove(file: Path) -> None:
+    """Deletes the preview without ever failing the detection: on Windows the
+    server (or an antivirus) may have it open, and this runs before the tracks
+    are saved — an error here threw away the whole run."""
+    try:
+        file.unlink(missing_ok=True)
+    except OSError:
+        pass
+
+
 def write_preview(target: Path, frame, tracked: dict, motion, lines: list[dict]) -> None:
     """The frame being analyzed, with the boxes and the lines: the page shows
     it during detection, so the user can see it is moving along."""
@@ -411,7 +421,7 @@ def detection_step(video: str, start_f: int, end_f: int | None,
         imgsz = int(round(base * max(1.0, reader.info["height"] / 1080) / 32) * 32)
     emit(type="progress", stage="detecting", p=0, imgsz=imgsz, nvdec=reader.gpu)
     if preview is not None:
-        preview.unlink(missing_ok=True)  # one from a previous detection (another area)
+        _remove(preview)  # one from a previous detection (another area)
 
     tracks: dict[str, Track] = {}
     total_f = reader.info["frames"]
@@ -491,8 +501,8 @@ def detection_step(video: str, start_f: int, end_f: int | None,
                  fps=round(done / (now - t0), 1), frame=idx)
     reader.close()
     if preview is not None:  # a single file, overwritten; removed when detection ends
-        preview.unlink(missing_ok=True)
-        preview.with_suffix(".tmp").unlink(missing_ok=True)
+        _remove(preview)
+        _remove(preview.with_suffix(".tmp"))
     return tracks, scale, reader
 
 
@@ -977,6 +987,8 @@ def main() -> None:
             tracks = None  # another analysis area: the detection is different
         elif area and meta.get("motion_fine", 1) < MOTION_FINE_VERSION:
             tracks = None  # area detected before the tight car boxes: redo
+        elif info.get("rotation") and meta.get("rotation") != info["rotation"]:
+            tracks = None  # rotated video detected lying on its side (before 0.0.13): redo
     if tracks is None:
         start_f = int(args.start * fps)
         end_f = int(args.end * fps) if args.end is not None else None
@@ -989,7 +1001,7 @@ def main() -> None:
                 "factor": reader.factor, "scale": scale, "version": TRACKS_VERSION,
                 "area": list(area) if area else None, "area_arg": args.area if area else None,
                 "motion_fine": MOTION_FINE_VERSION,
-                "original": [info["width"], info["height"]]}
+                "original": [info["width"], info["height"]], "rotation": info.get("rotation", 0)}
         save_tracks(tracks_file, tracks, meta)
         (tracks_file.parent / "tracks_meta.json").write_text(json.dumps(meta), encoding="utf-8")
         save_points(tracks_file.parent / "points.json", tracks, meta)

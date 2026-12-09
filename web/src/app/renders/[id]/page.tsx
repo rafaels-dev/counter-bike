@@ -26,7 +26,7 @@ type Report = {
 };
 
 /** `job` is missing in plans migrated from older versions: the position in render.jobs stands for it. */
-type Plan = { videos: { job?: string; events: { id: number; category: string }[] }[] };
+type Plan = { videos: { job?: string; events: { id: number; category: string; line_id?: string | null; direction?: string | null }[] }[] };
 
 const hms = (s: number) => timecode(Math.round(s), true);
 
@@ -72,10 +72,10 @@ async function RenderDetail({ params }: { params: Promise<{ id: string }> }) {
     plan?.videos.some((v, i) => {
       const current = listCandidates(v.job ?? jobs[i])
         .filter((c) => c.label && c.label !== "discarded" && (!renderCategories || renderCategories.includes(c.label)))
-        .map((c) => `${c.id}:${c.label}`)
+        .map((c) => `${c.id}:${c.label}:${c.line_id ?? ""}:${c.direction ?? ""}`)
         .sort()
         .join(",");
-      return current !== v.events.map((e) => `${e.id}:${e.category}`).sort().join(",");
+      return current !== v.events.map((e) => `${e.id}:${e.category}:${e.line_id ?? ""}:${e.direction ?? ""}`).sort().join(",");
     });
 
   const lineNames = rep ? Object.keys(rep.totals) : [];

@@ -85,15 +85,47 @@ def write_jpg(path: str | Path, img: np.ndarray, quality: int = 85) -> None:
     Path(path).write_bytes(buf.tobytes())
 
 
-def video_info(path: str) -> dict:
+def open_capture(path: str):
+    """OpenCV capture that never rotates by itself + the rotation (0, 90, 180
+    or 270, clockwise) the container asks for. A phone held upright records
+    1920×1080 with "rotate 90": whether OpenCV applies it, and whether its
+    width/height already count it, changes with the version — here the frames
+    always come as stored and `upright` turns them."""
     cap = cv2.VideoCapture(path)
     if not cap.isOpened():
         raise RuntimeError("could not open the video")
+    cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 0)
+    rotation = int(round(cap.get(cv2.CAP_PROP_ORIENTATION_META) or 0)) % 360
+    return cap, rotation if rotation in (90, 180, 270) else 0
+
+
+_ROTATE = {90: cv2.ROTATE_90_CLOCKWISE, 180: cv2.ROTATE_180, 270: cv2.ROTATE_90_COUNTERCLOCKWISE}
+# the same turns as ffmpeg filters (after -noautorotate)
+_ROTATE_FILTER = {90: "transpose=clock,", 180: "hflip,vflip,", 270: "transpose=cclock,"}
+
+
+def upright(frame: np.ndarray, rotation: int) -> np.ndarray:
+    """A frame as stored → as it is meant to be seen."""
+    return cv2.rotate(frame, _ROTATE[rotation]) if rotation in _ROTATE else frame
+
+
+def video_info(path: str) -> dict:
+    """fps, frames and the size of the video AS SEEN (a "rotate 90" video is
+    width < height) + `rotation`; every reader delivers frames in that space,
+    the same the browser's <video> shows (the lines are drawn over it)."""
+    cap, rotation = open_capture(path)
+    w, h = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+    ok, frame = cap.read()  # the stored size, whatever the properties count
+    if ok:
+        h, w = frame.shape[:2]
+    if rotation in (90, 270):
+        w, h = h, w
     d = {
         "fps": cap.get(cv2.CAP_PROP_FPS) or 15.0,
         "frames": int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0),
-        "width": int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)),
-        "height": int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)),
+        "width": w,
+        "height": h,
+        "rotation": rotation,
     }
     cap.release()
     return d
@@ -133,6 +165,12 @@ class VideoReader:
         self._size = self.width * self.height * 3 // 2
         self._proc: subprocess.Popen | None = None
         use_gpu = gpu if gpu is not None else env("TRAFFIC_COUNTER_NO_NVDEC") != "1"
+        # a rotated video (phone held upright) is turned on the CPU: there is
+        # no transpose for CUDA frames, and NVDEC delivered it lying on its
+        # side, squeezed into the upright size
+        self.rotation = self.info.get("rotation", 0)
+        if self.rotation:
+            use_gpu = False
         self.gpu = use_gpu and self._open(gpu=True)
         if self.gpu and area and not self._gpu_crops():
             self.gpu = False
@@ -143,16 +181,17 @@ class VideoReader:
         crop = f"crop={self.area[2]}:{self.area[3]}:{self.area[0]}:{self.area[1]}," if self.area else ""
         if gpu:
             return f"{crop}scale_cuda={self.width}:{self.height}:format=yuv420p,hwdownload,format=yuv420p"
-        return f"{crop}scale={self.width}:{self.height}"
+        return f"{_ROTATE_FILTER.get(self.rotation, '')}{crop}scale={self.width}:{self.height}"
 
     def _command(self, gpu: bool, frames: int | None = None) -> list[str]:
         base = [_ffmpeg(), "-hide_banner", "-loglevel", "error", "-nostdin"]
         limit = ["-frames:v", str(frames)] if frames else []
         if gpu:
-            return base + ["-hwaccel", "cuda", "-hwaccel_output_format", "cuda", "-i", self.path,
+            return base + ["-hwaccel", "cuda", "-hwaccel_output_format", "cuda", "-noautorotate", "-i", self.path,
                            "-vf", self._filter(True), *limit,
                            "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
-        return base + ["-i", self.path, "-vf", self._filter(False), *limit,
+        # -noautorotate: the turn is ours (_ROTATE_FILTER), the same in every ffmpeg
+        return base + ["-noautorotate", "-i", self.path, "-vf", self._filter(False), *limit,
                        "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-f", "rawvideo", "-"]
 
     def _gpu_crops(self) -> bool:

@@ -273,6 +273,18 @@ export function Review({ jobId, base, candidates: initial, lines, duration, fps,
     // in time order, like the detector's (the list and the timeline follow this array)
     setCandidates((x) => [...x, c].sort((m, n) => m.frame - n.frame || m.id - n.id));
     setLabels((x) => ({ ...x, [c.id]: c.label }));
+    // a restored count comes back with a new id: what the history still says
+    // about the old one must follow it, or the next undo acts on a row that is gone
+    if (from) {
+      const old = from.id;
+      setHistory((h) =>
+        h.map((u) =>
+          u.kind === "labels"
+            ? { ...u, items: u.items.map((i) => (i.id === old ? { ...i, id: c.id } : i)) }
+            : u.c.id === old ? { ...u, c: { ...u.c, id: c.id } } : u,
+        ),
+      );
+    }
     if (!undoing) remember({ kind: "added", c });
     setAdded(c);
   }

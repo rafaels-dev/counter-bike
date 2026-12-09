@@ -12,6 +12,10 @@ import { readState, redoFirstRun } from "./actions";
 import { Panels } from "./page-panels";
 import { PageLoading } from "@/app/_shell/page-loading";
 
+/** Legal notices the AGPL asks the interface to show (section 5d): who, which license, where the source is. */
+const COPYRIGHT = "Copyright © 2026 Rafael Schettino";
+const SOURCE_URL = "https://github.com/rafaels-dev/counter-bike";
+
 export default function SettingsPage() {
   return (
     <Suspense fallback={<PageLoading />}>
@@ -33,6 +37,23 @@ async function Content() {
         <div>
           <a href="/api/diagnostics" className={BUTTON.secondary} data-testid="save-diagnostics">
             {t("help.save")}
+          </a>
+        </div>
+      </section>
+      <section className="flex flex-col gap-3 rounded-lg border border-line bg-panel p-4" data-testid="about">
+        <h2 className={PANEL_TITLE}>{t("about.title")}</h2>
+        <p className="text-sm">{t("about.text")}</p>
+        <p className="text-sm">{t("about.warranty")}</p>
+        <p className="text-xs text-muted">{COPYRIGHT}</p>
+        <div className="flex flex-wrap gap-2">
+          <a href="/api/licenses?doc=license" target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+            {t("about.license")}
+          </a>
+          <a href="/api/licenses?doc=notices" target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+            {t("about.notices")}
+          </a>
+          <a href={SOURCE_URL} target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+            {t("about.source")}
           </a>
         </div>
       </section>

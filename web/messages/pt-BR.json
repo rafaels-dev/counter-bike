@@ -374,6 +374,14 @@
       "text": "Se algo der errado, salve o relatório de diagnóstico e envie o arquivo para quem dá suporte ao app. Ele reúne o registro do programa, as configurações e o que aconteceu em cada vídeo — sem os vídeos e sem a sua chave da inteligência artificial.",
       "save": "Salvar relatório de diagnóstico"
     },
+    "about": {
+      "title": "Sobre o counter.bike",
+      "text": "O counter.bike é software livre. Você pode usar, estudar, modificar e repassar, nos termos da Licença Pública Geral Affero GNU (AGPL), versão 3.",
+      "warranty": "Ele é oferecido sem nenhuma garantia, até onde a lei permite. Sempre revise as contagens antes de usá-las.",
+      "license": "Ler a licença",
+      "notices": "Softwares em que ele se apoia",
+      "source": "Código-fonte"
+    },
     "tech": {
       "version": "Versão do app",
       "development": "desenvolvimento",

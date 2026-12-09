@@ -29,6 +29,9 @@ extraResources:
     to: engine
   - from: resources/bin
     to: bin
+  # LICENSE, THIRD-PARTY-NOTICES.md and the license texts of what is bundled
+  - from: resources/licenses
+    to: licenses
 asar: true
 
 win:

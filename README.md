@@ -117,7 +117,7 @@ Copyright © 2026 Rafael Schettino.
 
 This program is free software, distributed under the **GNU Affero General Public License, version 3** ([`LICENSE`](LICENSE)). You can use, study, modify and redistribute it. If you distribute modified versions, or offer them to other people over a network, you must make the source code available under the same license.
 
-Main third-party components, all open source:
+Main third-party components, all open source (the full list, with authors and where each license text is, is in [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md); the app shows it in Settings → About):
 
 | Component | License |
 |---|---|

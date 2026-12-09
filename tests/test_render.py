@@ -31,3 +31,15 @@ def test_span_of():
     assert span_of(spans, 615) == (570, 615)
     assert span_of(spans, 700) is None
     assert span_of([], 3) is None
+
+
+def test_boxes_of_an_area_detection_go_to_the_whole_frame():
+    from render import box_to_frame
+
+    # no area: detection and render read the same frame (1080p, or 4K halved by both)
+    assert box_to_frame((10, 20, 30, 40), {"area": None, "factor": 1.0}, 1.0) == (10, 20, 30, 40)
+    assert box_to_frame((10, 20, 30, 40), {"area": None, "factor": 2.0}, 2.0) == (10, 20, 30, 40)
+    # 4K with an area at (1800, 900), detected at native resolution; the render halves the frame
+    assert box_to_frame((100, 100, 160, 220), {"area": [1800, 900, 1920, 1080], "factor": 1.0}, 2.0) == (950, 500, 980, 560)
+    # tracks without meta (older files): left as they are
+    assert box_to_frame((10, 20, 30, 40), {}, 2.0) == (10, 20, 30, 40)

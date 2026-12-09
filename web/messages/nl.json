@@ -374,6 +374,14 @@
       "text": "Gaat er iets mis, sla dan het diagnoserapport op en stuur het bestand naar wie de app ondersteunt. Het bevat het logboek van het programma, de instellingen en wat er met elke video is gebeurd — zonder de video's en zonder je sleutel voor de kunstmatige intelligentie.",
       "save": "Diagnoserapport opslaan"
     },
+    "about": {
+      "title": "Over counter.bike",
+      "text": "counter.bike is vrije software. Je mag het gebruiken, bestuderen, aanpassen en doorgeven, onder de GNU Affero General Public License (AGPL), versie 3.",
+      "warranty": "Het wordt geleverd zonder enige garantie, voor zover de wet dat toestaat. Controleer de tellingen altijd voordat je ze gebruikt.",
+      "license": "Licentie lezen",
+      "notices": "Software waarop het is gebouwd",
+      "source": "Broncode"
+    },
     "tech": {
       "version": "Versie van de app",
       "development": "ontwikkeling",

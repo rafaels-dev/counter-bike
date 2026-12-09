@@ -235,17 +235,28 @@ class Encoder:
             raise RuntimeError(f"ffmpeg failed: {self.stderr.text()[-500:]}")
 
 
-def load_boxes(tracks_file: str | None, tracks: set[str]) -> dict[str, dict[int, tuple]]:
-    """track → {frame: box} (processed frame space), only for the tracks used."""
+def box_to_frame(box, meta: dict, factor: float) -> tuple:
+    """Detection box → the render's frame. The detection works on the analysis
+    area (a crop, at its own scale: meta "area"/"factor") and the render reads
+    the whole frame, so the box goes to the original video's pixels and back
+    by the render reader's factor. Without an area both are the same space."""
+    ox, oy = (meta.get("area") or (0, 0))[:2]
+    f = meta.get("factor") or factor
+    return ((ox + box[0] * f) / factor, (oy + box[1] * f) / factor, (ox + box[2] * f) / factor, (oy + box[3] * f) / factor)
+
+
+def load_boxes(tracks_file: str | None, tracks: set[str], factor: float = 1.0) -> dict[str, dict[int, tuple]]:
+    """track → {frame: box} in the render's frame (`factor`: the render reader's), only for the tracks used."""
     if not tracks_file or not Path(tracks_file).exists():
         return {}
     with gzip.open(tracks_file, "rt", encoding="utf-8") as f:
         data = json.load(f)
+    meta = data.get("meta") or {}
     out = {}
     for t in data["tracks"]:
         key = f"{t['group']}:{t['tid']}"
         if key in tracks:
-            out[key] = dict(zip(t["frames"], (tuple(c) for c in t["boxes"])))
+            out[key] = dict(zip(t["frames"], (box_to_frame(c, meta, factor) for c in t["boxes"])))
     return out
 
 
@@ -375,7 +386,7 @@ def main() -> None:
                  (int(l["x2"] * reader.width * s + ox), int(l["y2"] * reader.height * s + oy))) for l in v["lines"]]
         line_name = {l["id"]: l["name"] for l in v["lines"]}
         events = sorted(v["events"], key=lambda e: e["frame"])
-        boxes = load_boxes(v.get("tracks"), {e["track"] for e in events if e.get("track")})
+        boxes = load_boxes(v.get("tracks"), {e["track"] for e in events if e.get("track")}, reader.factor)
         before, after, flash = int(BEFORE_S * fv), int(AFTER_S * fv), int(FLASH_S * fv)
         by_frame: dict[int, list[dict]] = {}
         for e in events:

@@ -374,6 +374,14 @@
       "text": "Hvis noget går galt, så gem diagnoserapporten, og send filen til den, der yder support til appen. Den samler programmets log, indstillingerne og hvad der skete med hver video – uden videoerne og uden din nøgle til den kunstige intelligens.",
       "save": "Gem diagnoserapport"
     },
+    "about": {
+      "title": "Om counter.bike",
+      "text": "counter.bike er fri software. Du må bruge det, undersøge det, ændre det og give det videre under GNU Affero General Public License (AGPL), version 3.",
+      "warranty": "Det leveres uden nogen garanti, i det omfang loven tillader det. Gennemgå altid tællingerne, før du bruger dem.",
+      "license": "Læs licensen",
+      "notices": "Software, det bygger på",
+      "source": "Kildekode"
+    },
     "tech": {
       "version": "Appversion",
       "development": "udvikling",
