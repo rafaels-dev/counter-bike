@@ -374,6 +374,14 @@
       "text": "If something goes wrong, save the diagnostic report and send the file to whoever supports the app. It gathers the program's log, the settings and what happened with each video — without the videos and without your artificial intelligence key.",
       "save": "Save diagnostic report"
     },
+    "about": {
+      "title": "About counter.bike",
+      "text": "counter.bike is free software. You may use it, study it, change it and pass it on, under the GNU Affero General Public License, version 3.",
+      "warranty": "It comes with no warranty, as far as the law allows. Always review the counts before using them.",
+      "license": "Read the license",
+      "notices": "Software it is built on",
+      "source": "Source code"
+    },
     "tech": {
       "version": "App version",
       "development": "development",

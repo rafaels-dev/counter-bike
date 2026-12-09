@@ -374,6 +374,14 @@
       "text": "Wenn etwas schiefgeht, speichern Sie den Diagnosebericht und senden Sie die Datei an den Support der App. Er enthält das Protokoll des Programms, die Einstellungen und was mit jedem Video passiert ist – ohne die Videos und ohne Ihren Schlüssel für die künstliche Intelligenz.",
       "save": "Diagnosebericht speichern"
     },
+    "about": {
+      "title": "Über counter.bike",
+      "text": "counter.bike ist freie Software. Sie dürfen es nutzen, untersuchen, verändern und weitergeben, gemäß der GNU Affero General Public License (AGPL), Version 3.",
+      "warranty": "Es wird ohne jede Gewährleistung bereitgestellt, soweit das Gesetz dies zulässt. Prüfen Sie die Zählungen immer, bevor Sie sie verwenden.",
+      "license": "Lizenz lesen",
+      "notices": "Software, auf der es aufbaut",
+      "source": "Quellcode"
+    },
     "tech": {
       "version": "App-Version",
       "development": "Entwicklung",

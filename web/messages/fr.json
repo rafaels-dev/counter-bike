@@ -374,6 +374,14 @@
       "text": "En cas de problème, enregistrez le rapport de diagnostic et envoyez le fichier à la personne qui assure le support de l’application. Il rassemble le journal du programme, les paramètres et ce qui s’est passé pour chaque vidéo — sans les vidéos et sans votre clé d’intelligence artificielle.",
       "save": "Enregistrer le rapport de diagnostic"
     },
+    "about": {
+      "title": "À propos de counter.bike",
+      "text": "counter.bike est un logiciel libre. Vous pouvez l'utiliser, l'étudier, le modifier et le transmettre, selon la licence publique générale GNU Affero (AGPL), version 3.",
+      "warranty": "Il est fourni sans aucune garantie, dans les limites permises par la loi. Vérifiez toujours les comptages avant de les utiliser.",
+      "license": "Lire la licence",
+      "notices": "Logiciels sur lesquels il s'appuie",
+      "source": "Code source"
+    },
     "tech": {
       "version": "Version de l’application",
       "development": "développement",
