@@ -18,7 +18,7 @@ from pathlib import Path
 import cv2
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from reader import write_jpg  # noqa: E402
+from reader import open_capture, upright, write_jpg  # noqa: E402
 
 
 def fail(code: str, message: str) -> None:
@@ -30,8 +30,9 @@ def main() -> None:
     video, output = sys.argv[1], Path(sys.argv[2])
     output.mkdir(parents=True, exist_ok=True)
 
-    cap = cv2.VideoCapture(video)
-    if not cap.isOpened():
+    try:
+        cap, rotation = open_capture(video)
+    except RuntimeError:
         fail("video_unreadable", "could not open the video")
 
     fps = cap.get(cv2.CAP_PROP_FPS) or 15.0
@@ -47,6 +48,7 @@ def main() -> None:
     if frame is None:
         fail("video_no_frames", "video has no readable frames")
 
+    frame = upright(frame, rotation)  # as the player shows it (phone videos are stored lying down)
     write_jpg(output / "frame0.jpg", frame, 90)
     height, width = frame.shape[:2]
     print(json.dumps({

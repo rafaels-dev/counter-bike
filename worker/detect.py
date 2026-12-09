@@ -987,6 +987,8 @@ def main() -> None:
             tracks = None  # another analysis area: the detection is different
         elif area and meta.get("motion_fine", 1) < MOTION_FINE_VERSION:
             tracks = None  # area detected before the tight car boxes: redo
+        elif info.get("rotation") and meta.get("rotation") != info["rotation"]:
+            tracks = None  # rotated video detected lying on its side (before 0.0.13): redo
     if tracks is None:
         start_f = int(args.start * fps)
         end_f = int(args.end * fps) if args.end is not None else None
@@ -999,7 +1001,7 @@ def main() -> None:
                 "factor": reader.factor, "scale": scale, "version": TRACKS_VERSION,
                 "area": list(area) if area else None, "area_arg": args.area if area else None,
                 "motion_fine": MOTION_FINE_VERSION,
-                "original": [info["width"], info["height"]]}
+                "original": [info["width"], info["height"]], "rotation": info.get("rotation", 0)}
         save_tracks(tracks_file, tracks, meta)
         (tracks_file.parent / "tracks_meta.json").write_text(json.dumps(meta), encoding="utf-8")
         save_points(tracks_file.parent / "points.json", tracks, meta)

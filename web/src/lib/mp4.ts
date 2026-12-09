@@ -103,11 +103,13 @@ function trackTimes(buf: Buffer, trak: Box, mdia: Box): number[] | null {
   // ctts: composition offset (B frames shown out of decoding order)
   const ctts = child(buf, stbl, "ctts");
   if (ctts) {
-    const v = buf.readUInt8(ctts.start);
     let s = 0;
     for (let i = 0, n = buf.readUInt32BE(ctts.start + 4); i < n; i++) {
       const count = buf.readUInt32BE(ctts.start + 8 + i * 8);
-      const offset = v === 1 ? buf.readInt32BE(ctts.start + 12 + i * 8) : buf.readUInt32BE(ctts.start + 12 + i * 8);
+      // signed in every version: QuickTime (iPhone .MOV) writes negative offsets
+      // in a version 0 box, and read as unsigned one of them put a frame at
+      // 1988 hours — the review timeline stretched to fit it
+      const offset = buf.readInt32BE(ctts.start + 12 + i * 8);
       for (let k = 0; k < count && s < dts.length; k++, s++) dts[s] += offset;
     }
   }

@@ -61,6 +61,14 @@ describe("frameTimes", () => {
     expect(frameTimes(p)).toEqual([0, 0.1, 0.2, 0.3]);
   });
 
+  it("reads a negative composition offset in a version 0 box (iPhone .MOV)", () => {
+    // decoding 0,100,200,300; display 100,300,200,400 — the third frame goes back 100
+    const v = track({ handler: "vide", timescale: 1000, stts: [[4, 100]], ctts: [[1, 100], [1, 200], [1, 0], [1, 100]], mediaTime: 100 });
+    const back = track({ handler: "vide", timescale: 1000, stts: [[3, 100]], ctts: [[1, 100], [1, 100], [1, -100]] });
+    expect(frameTimes(file("c.mov", ftyp, box("moov", v), mdat))).toEqual([0, 0.1, 0.2, 0.3]);
+    expect(frameTimes(file("d.mov", ftyp, box("moov", back), mdat))).toEqual([0.1, 0.1, 0.2]);
+  });
+
   it("ignores the audio track and uses the video one", () => {
     const audio = track({ handler: "soun", timescale: 48000, stts: [[10, 1024]] });
     const video = track({ handler: "vide", timescale: 15, stts: [[3, 1]] });
