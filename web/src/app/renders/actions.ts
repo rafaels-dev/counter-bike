@@ -74,20 +74,24 @@ export async function renderAgain(
 ): Promise<{ error?: string }> {
   const render = getRender(renderId);
   if (!render || render.status === "queued" || render.status === "rendering") return {};
+  // the new options are saved only if the render starts: refused (a review
+  // reopened…), the row must keep describing the video that exists
+  let options: Parameters<typeof updateRender>[1] | null = null;
   if (chosenCategories !== undefined) {
     const cats = validCategories(chosenCategories);
     if ("error" in cats) return { error: cats.error };
     const hl = checkedHighlights(chosenHighlights ?? null, cats.categories);
     if ("error" in hl) return { error: hl.error };
-    updateRender(renderId, {
+    options = {
       categories: cats.categories ? JSON.stringify(cats.categories) : null,
       highlights: hl.highlights ? JSON.stringify(hl.highlights) : null,
-    });
+    };
   }
   for (const id of JSON.parse(render.jobs) as string[]) {
     const why = blocker(id);
     if (why) return { error: why };
   }
+  if (options) updateRender(renderId, options);
   startRender(renderId);
   refresh();
   return {};

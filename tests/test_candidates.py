@@ -201,3 +201,16 @@ def test_saved_tracks_load_back_the_same(tmp_path):
     assert read.boxes == [tuple(round(v, 1) for v in c) for c in tr.boxes]
     assert read.classes == tr.classes and read.neighbors == tr.neighbors and read.n_bike == 4
     assert read.associated() == "bike"
+
+
+def test_a_locked_preview_does_not_fail_the_detection(tmp_path, monkeypatch):
+    """Windows: the server may have preview.jpg open when the detection ends."""
+    from pathlib import Path
+
+    import detect
+
+    def locked(self, missing_ok=False):
+        raise PermissionError("in use")
+
+    monkeypatch.setattr(Path, "unlink", locked)
+    detect._remove(tmp_path / "preview.jpg")  # must not raise

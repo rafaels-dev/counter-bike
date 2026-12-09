@@ -102,6 +102,11 @@ function fitsTheModel(file: string): boolean {
   return !d || (d.width <= MAX_IMAGE_SIDE && d.height <= MAX_IMAGE_SIDE);
 }
 
+/** The filmstrip can be sent: it exists (a track without crops has none) and the model accepts its size. */
+function usableFilmstrip(file: string): boolean {
+  return fs.existsSync(file) && fitsTheModel(file);
+}
+
 export class OpenRouterError extends Error {
   readonly status: number | null;
   /** worth retrying (network, 429, 5xx, malformed answer) */
@@ -132,11 +137,12 @@ function errorDetail(status: number, body: unknown, text: string): string {
 /** The user-message content (images + texts) in the prompt language. */
 export function suggestionContent(input: SuggestionInput, locale: Locale): object[] {
   const p = PROMPTS[locale];
-  // filmstrip too large (generated before the worker's limit): only the
-  // context goes — without this the candidate failed forever, even on "Try again"
+  // filmstrip too large (generated before the worker's limit) or missing (a
+  // track that left no crops): only the context goes — without this the
+  // candidate failed forever, even on "Try again"
   const hasContext = !!input.context && fs.existsSync(input.context);
   const content: object[] =
-    fitsTheModel(input.filmstrip) || !hasContext
+    usableFilmstrip(input.filmstrip) || !hasContext
       ? [{ type: "text", text: p.filmstrip }, { type: "image_url", image_url: { url: dataUrl(input.filmstrip) } }]
       : [{ type: "text", text: p.noFilmstrip }];
   if (input.context && hasContext) {
