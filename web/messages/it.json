@@ -380,7 +380,8 @@
       "warranty": "Viene fornito senza alcuna garanzia, nei limiti consentiti dalla legge. Controlla sempre i conteggi prima di usarli.",
       "license": "Leggi la licenza",
       "notices": "Software su cui si basa",
-      "source": "Codice sorgente"
+      "source": "Codice sorgente",
+      "back": "Torna alle Impostazioni"
     },
     "tech": {
       "version": "Versione dell'app",

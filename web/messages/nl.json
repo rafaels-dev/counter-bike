@@ -380,7 +380,8 @@
       "warranty": "Het wordt geleverd zonder enige garantie, voor zover de wet dat toestaat. Controleer de tellingen altijd voordat je ze gebruikt.",
       "license": "Licentie lezen",
       "notices": "Software waarop het is gebouwd",
-      "source": "Broncode"
+      "source": "Broncode",
+      "back": "Terug naar Instellingen"
     },
     "tech": {
       "version": "Versie van de app",

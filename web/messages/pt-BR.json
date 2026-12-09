@@ -380,7 +380,8 @@
       "warranty": "Ele é oferecido sem nenhuma garantia, até onde a lei permite. Sempre revise as contagens antes de usá-las.",
       "license": "Ler a licença",
       "notices": "Softwares em que ele se apoia",
-      "source": "Código-fonte"
+      "source": "Código-fonte",
+      "back": "Voltar às Configurações"
     },
     "tech": {
       "version": "Versão do app",

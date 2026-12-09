@@ -380,7 +380,8 @@
       "warranty": "Det leveres uden nogen garanti, i det omfang loven tillader det. Gennemgå altid tællingerne, før du bruger dem.",
       "license": "Læs licensen",
       "notices": "Software, det bygger på",
-      "source": "Kildekode"
+      "source": "Kildekode",
+      "back": "Tilbage til Indstillinger"
     },
     "tech": {
       "version": "Appversion",

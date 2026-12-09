@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { connection } from "next/server";
 import { Suspense } from "react";
@@ -46,12 +47,12 @@ async function Content() {
         <p className="text-sm">{t("about.warranty")}</p>
         <p className="text-xs text-muted">{COPYRIGHT}</p>
         <div className="flex flex-wrap gap-2">
-          <a href="/api/licenses?doc=license" target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+          <Link href="/settings/licenses?doc=license" className={BUTTON.secondary}>
             {t("about.license")}
-          </a>
-          <a href="/api/licenses?doc=notices" target="_blank" rel="noreferrer" className={BUTTON.secondary}>
+          </Link>
+          <Link href="/settings/licenses?doc=notices" className={BUTTON.secondary}>
             {t("about.notices")}
-          </a>
+          </Link>
           <a href={SOURCE_URL} target="_blank" rel="noreferrer" className={BUTTON.secondary}>
             {t("about.source")}
           </a>

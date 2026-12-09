@@ -380,7 +380,8 @@
       "warranty": "It comes with no warranty, as far as the law allows. Always review the counts before using them.",
       "license": "Read the license",
       "notices": "Software it is built on",
-      "source": "Source code"
+      "source": "Source code",
+      "back": "Back to Settings"
     },
     "tech": {
       "version": "App version",
