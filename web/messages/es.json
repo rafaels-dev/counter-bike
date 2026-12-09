@@ -380,7 +380,8 @@
       "warranty": "Se ofrece sin ninguna garantía, hasta donde la ley lo permite. Revisa siempre los conteos antes de usarlos.",
       "license": "Leer la licencia",
       "notices": "Software en el que se apoya",
-      "source": "Código fuente"
+      "source": "Código fuente",
+      "back": "Volver a Configuración"
     },
     "tech": {
       "version": "Versión de la aplicación",

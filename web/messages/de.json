@@ -380,7 +380,8 @@
       "warranty": "Es wird ohne jede Gewährleistung bereitgestellt, soweit das Gesetz dies zulässt. Prüfen Sie die Zählungen immer, bevor Sie sie verwenden.",
       "license": "Lizenz lesen",
       "notices": "Software, auf der es aufbaut",
-      "source": "Quellcode"
+      "source": "Quellcode",
+      "back": "Zurück zu den Einstellungen"
     },
     "tech": {
       "version": "App-Version",
