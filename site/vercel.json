@@ -6,7 +6,7 @@
       "permanent": false
     },
     {
-      "source": "/pt-br/:page(download|credits|donate)/",
+      "source": "/pt-br/:page(download|credits|donate|contributors|contact)/",
       "destination": "/:page/",
       "permanent": false
     }

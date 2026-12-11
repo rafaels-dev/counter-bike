@@ -13,6 +13,7 @@
     "language": "Idioma",
     "download": "Baixar",
     "donate": "Doar",
+    "contact": "Contato",
     "menu": "Menu"
   },
   "hero": {
@@ -254,5 +255,31 @@
     "join": "Contou uma rua, corrigiu um erro ou traduziu uma tela? Seu nome entra aqui.",
     "joinLink": "Veja como contribuir",
     "portrait": "Retrato de {name}"
+  },
+  "contact": {
+    "title": "Fale com a gente",
+    "lead": "Dúvidas, uma rua que você quer contar, um erro, uma parceria: mande uma mensagem e os mantenedores respondem por e-mail.",
+    "name": "Seu nome",
+    "email": "Seu e-mail",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "sending": "Enviando…",
+    "sent": "Mensagem enviada. Vamos responder no e-mail que você informou.",
+    "privacy": "Seu e-mail é usado só para responder você. A verificação acima é o Cloudflare Turnstile, que barra robôs.",
+    "issues": "Achou um erro ou quer um recurso novo? Uma issue pública ajuda todo mundo que tem a mesma dúvida.",
+    "issuesLink": "Abrir uma issue no GitHub",
+    "errors": {
+      "name": "Escreva seu nome.",
+      "email": "Esse endereço de e-mail não parece certo.",
+      "message": "Escreva uma mensagem com pelo menos 10 caracteres.",
+      "captcha": "A verificação contra robôs não passou. Espere ela terminar e tente de novo.",
+      "rate": "Muitas mensagens em pouco tempo. Espere um minuto e tente de novo.",
+      "send": "Não foi possível enviar a mensagem. Tente de novo em alguns minutos.",
+      "network": "Sem conexão com o servidor. Confira sua internet e tente de novo.",
+      "size": "A mensagem está longa demais.",
+      "form": "Não foi possível ler a mensagem. Tente de novo.",
+      "origin": "Este formulário só funciona em counter.bike.",
+      "method": "Não foi possível enviar a mensagem. Tente de novo."
+    }
   }
 }

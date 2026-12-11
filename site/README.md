@@ -8,6 +8,7 @@ npm install
 npm run dev        # http://127.0.0.1:3100
 npm run build      # static files in out/
 npm run typecheck
+npm test           # the contact form's Worker (contact/)
 ```
 
 ## Languages
@@ -25,7 +26,7 @@ Adding a language: add it to `LOCALES` and `LOCALE_NAMES`, then create
 ## Pages
 
 Besides the home page, every language has `/download/`, `/contributors/`,
-`/credits/` and `/donate/` (`PAGES` in `lib/site.ts`, bodies in `components/Subpages.tsx`).
+`/credits/`, `/donate/` and `/contact/` (`PAGES` in `lib/site.ts`, bodies in `components/Subpages.tsx`).
 
 - **Download** (`lib/release.ts`, `components/Download.tsx`): offers the
   visitor's own system first and lists every installer. The links are the
@@ -41,6 +42,13 @@ Besides the home page, every language has `/download/`, `/contributors/`,
   empty the page says donations are not open yet. Below them, Pix for donors in
   Brazil (`lib/pix.ts`): the QR code is a static BR Code (key, no amount) made
   at build time with `qrcode`, and the same text goes to the "copy" button.
+
+- **Contact** (`components/ContactForm.tsx`): name, e-mail and message, behind
+  Cloudflare Turnstile. The site is static, so the form posts to a Worker at
+  `https://api.counter.bike/contact` (`contact/`, see its README) that checks
+  the token and sends the e-mail. Endpoint and sitekey in `CONTACT`
+  (`lib/site.ts`); the addresses the messages go to are only in the Worker's
+  secrets, never in the site or the repository.
 
 ## Pictures
 
