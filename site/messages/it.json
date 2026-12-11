@@ -230,6 +230,8 @@
       "copy": "Copia il codice Pix",
       "copied": "Codice copiato"
     },
+    "listed": "Hai donato e vuoi comparire tra i contributori?",
+    "listedLink": "Mandaci un messaggio dal modulo di contatto.",
     "uses": [
       {
         "title": "Schede grafiche",
@@ -261,6 +263,10 @@
     "lead": "Domande, una strada da contare, un errore, una collaborazione: manda un messaggio e i manutentori rispondono via e-mail.",
     "name": "Il tuo nome",
     "email": "La tua e-mail",
+    "phone": "Cellulare (facoltativo)",
+    "phoneHint": "Scegli il paese; il numero segue il suo formato.",
+    "country": "Paese",
+    "international": "Internazionale",
     "message": "Messaggio",
     "send": "Invia messaggio",
     "sending": "Invio…",
@@ -279,7 +285,8 @@
       "size": "Il messaggio è troppo lungo.",
       "form": "Non è stato possibile leggere il messaggio. Riprova.",
       "origin": "Questo modulo funziona solo su counter.bike.",
-      "method": "Non è stato possibile inviare il messaggio. Riprova."
+      "method": "Non è stato possibile inviare il messaggio. Riprova.",
+      "phone": "Quel numero di cellulare non è completo per il paese scelto."
     }
   }
 }

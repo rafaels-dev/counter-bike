@@ -20,6 +20,7 @@ export function Nav({ locale, t, page }: Props) {
             <li><a href={`${home}#contribute`}>{t.nav.contribute}</a></li>
             <li><a href={LINKS.repo}>{t.nav.source}</a></li>
             <li><a href={pagePath(locale, "donate")} aria-current={page === "donate" ? "page" : undefined}>{t.nav.donate}</a></li>
+            <li><a href={pagePath(locale, "contact")} aria-current={page === "contact" ? "page" : undefined}>{t.nav.contact}</a></li>
           </ul>
           <details className="lang menu">
             <summary>{t.nav.menu}</summary>

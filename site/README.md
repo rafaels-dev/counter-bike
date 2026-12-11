@@ -42,8 +42,11 @@ Besides the home page, every language has `/download/`, `/contributors/`,
   empty the page says donations are not open yet. Below them, Pix for donors in
   Brazil (`lib/pix.ts`): the QR code is a static BR Code (key, no amount) made
   at build time with `qrcode`, and the same text goes to the "copy" button.
+  Under it, donors who want to be on the contributors list are sent to the
+  contact form.
 
-- **Contact** (`components/ContactForm.tsx`): name, e-mail and message, behind
+- **Contact** (`components/ContactForm.tsx`): name, e-mail, mobile (optional,
+  country with flag and the number in that country's format) and message, behind
   Cloudflare Turnstile. The site is static, so the form posts to a Worker at
   `https://api.counter.bike/contact` (`contact/`, see its README) that checks
   the token and sends the e-mail. Endpoint and sitekey in `CONTACT`

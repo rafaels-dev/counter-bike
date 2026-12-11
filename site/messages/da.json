@@ -230,6 +230,8 @@
       "copy": "Kopiér Pix-kode",
       "copied": "Kode kopieret"
     },
+    "listed": "Har du doneret og vil stå på listen over bidragydere?",
+    "listedLink": "Send os en besked via kontaktformularen.",
     "uses": [
       {
         "title": "Grafikkort",
@@ -261,6 +263,10 @@
     "lead": "Spørgsmål, en gade du vil tælle, en fejl, et samarbejde: send en besked, så svarer vedligeholderne på e-mail.",
     "name": "Dit navn",
     "email": "Din e-mail",
+    "phone": "Mobil (valgfri)",
+    "phoneHint": "Vælg landet; nummeret følger dets format.",
+    "country": "Land",
+    "international": "International",
     "message": "Besked",
     "send": "Send besked",
     "sending": "Sender…",
@@ -279,7 +285,8 @@
       "size": "Beskeden er for lang.",
       "form": "Beskeden kunne ikke læses. Prøv igen.",
       "origin": "Denne formular virker kun på counter.bike.",
-      "method": "Beskeden kunne ikke sendes. Prøv igen."
+      "method": "Beskeden kunne ikke sendes. Prøv igen.",
+      "phone": "Det mobilnummer er ikke komplet for det valgte land."
     }
   }
 }

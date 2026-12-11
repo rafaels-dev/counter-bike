@@ -230,6 +230,8 @@
       "copy": "Pix-Code kopieren",
       "copied": "Code kopiert"
     },
+    "listed": "Gespendet und auf der Liste der Mitwirkenden stehen?",
+    "listedLink": "Schick uns eine Nachricht über das Kontaktformular.",
     "uses": [
       {
         "title": "Grafikkarten",
@@ -261,6 +263,10 @@
     "lead": "Fragen, eine Straße, die du zählen willst, ein Fehler, eine Zusammenarbeit: Schick eine Nachricht, die Maintainer antworten per E-Mail.",
     "name": "Dein Name",
     "email": "Deine E-Mail",
+    "phone": "Handy (optional)",
+    "phoneHint": "Wähle das Land; die Nummer folgt seinem Format.",
+    "country": "Land",
+    "international": "International",
     "message": "Nachricht",
     "send": "Nachricht senden",
     "sending": "Wird gesendet…",
@@ -279,7 +285,8 @@
       "size": "Die Nachricht ist zu lang.",
       "form": "Die Nachricht konnte nicht gelesen werden. Versuch es erneut.",
       "origin": "Dieses Formular funktioniert nur auf counter.bike.",
-      "method": "Die Nachricht konnte nicht gesendet werden. Versuch es erneut."
+      "method": "Die Nachricht konnte nicht gesendet werden. Versuch es erneut.",
+      "phone": "Diese Handynummer ist für das gewählte Land nicht vollständig."
     }
   }
 }

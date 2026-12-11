@@ -159,6 +159,9 @@ export async function DonatePage({ locale, t }: Props) {
                 {t.donate.pix.key} <code className="pix__key">{PIX.key}</code>
               </p>
               <PixCopy payload={payload} copy={t.donate.pix.copy} copied={t.donate.pix.copied} />
+              <p className="pix__listed">
+                {t.donate.listed} <a href={pagePath(locale, "contact")}>{t.donate.listedLink}</a>
+              </p>
             </div>
           </div>
           <ul className="rows uses">

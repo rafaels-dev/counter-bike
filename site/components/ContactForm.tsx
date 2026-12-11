@@ -1,6 +1,9 @@
 "use client";
 
-import { type FormEvent, useEffect, useRef, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import PhoneInput, { type Country, type Labels, getCountries, isValidPhoneNumber } from "react-phone-number-input";
+import flags from "react-phone-number-input/flags";
+import "react-phone-number-input/style.css";
 import { CONTACT, type Locale, type Messages } from "@/lib/site";
 
 type Turnstile = {
@@ -12,6 +15,34 @@ declare global {
   interface Window {
     turnstile?: Turnstile;
   }
+}
+
+/** Country the phone field starts on, by page language (the visitor can change it). */
+const DEFAULT_COUNTRY: Record<Locale, Country> = {
+  "pt-BR": "BR",
+  en: "US",
+  es: "ES",
+  fr: "FR",
+  de: "DE",
+  nl: "NL",
+  it: "IT",
+  da: "DK",
+};
+
+/**
+ * Country names in the page language, from the browser's own data (the library
+ * has no Danish), sorted by name by the component.
+ */
+function countryLabels(locale: Locale, t: Messages["contact"]): Labels {
+  const labels: Labels = { ZZ: t.international, country: t.country, phone: t.phone, ext: "ext." };
+  let names: Intl.DisplayNames | undefined;
+  try {
+    names = new Intl.DisplayNames([locale], { type: "region" });
+  } catch {
+    names = undefined;
+  }
+  for (const code of getCountries()) labels[code] = names?.of(code) ?? code;
+  return labels;
 }
 
 const SCRIPT = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
@@ -42,6 +73,8 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Messages["contac
   const widget = useRef<string | null>(null);
   const [token, setToken] = useState("");
   const [status, setStatus] = useState<Status>("idle");
+  const [phone, setPhone] = useState<string | undefined>();
+  const labels = useMemo(() => countryLabels(locale, t), [locale, t]);
 
   useEffect(() => {
     let gone = false;
@@ -68,12 +101,18 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Messages["contac
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    // Masks come from libphonenumber (Google's rules, per country); an unfinished number is refused here.
+    if (phone && !isValidPhoneNumber(phone)) {
+      setStatus("phone");
+      return;
+    }
     if (!token) {
       setStatus("captcha");
       return;
     }
     const form = event.currentTarget;
     const data = new FormData(form);
+    data.set("phone", phone ?? "");
     data.set("cf-turnstile-response", token);
     data.set("language", locale);
     setStatus("sending");
@@ -82,6 +121,7 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Messages["contac
       const body = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (r.ok && body.ok) {
         form.reset();
+        setPhone(undefined);
         setStatus("sent");
       } else {
         const known = body.error && body.error in t.errors ? (body.error as keyof Messages["contact"]["errors"]) : "send";
@@ -107,6 +147,22 @@ export function ContactForm({ locale, t }: { locale: Locale; t: Messages["contac
         <span>{t.email}</span>
         <input name="email" type="email" autoComplete="email" required maxLength={254} />
       </label>
+      <div className="contact__field">
+        <label htmlFor="contact-phone">{t.phone}</label>
+        <PhoneInput
+          id="contact-phone"
+          className="contact__phone"
+          value={phone}
+          onChange={setPhone}
+          defaultCountry={DEFAULT_COUNTRY[locale]}
+          labels={labels}
+          flags={flags}
+          autoComplete="tel"
+          countryOptionsOrder={[DEFAULT_COUNTRY[locale], "|", "..."]}
+          aria-describedby="contact-phone-hint"
+        />
+        <span className="small" id="contact-phone-hint">{t.phoneHint}</span>
+      </div>
       <label>
         <span>{t.message}</span>
         <textarea name="message" required minLength={10} maxLength={5000} rows={7} />
