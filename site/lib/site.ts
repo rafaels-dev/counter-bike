@@ -24,7 +24,7 @@ export function localePath(locale: Locale): string {
 }
 
 /** The sub-pages every language has. "" is the home page. */
-export const PAGES = ["", "download", "contributors", "credits", "donate"] as const;
+export const PAGES = ["", "download", "contributors", "credits", "donate", "contact"] as const;
 export type PageSlug = (typeof PAGES)[number];
 
 export function pagePath(locale: Locale, page: PageSlug): string {
@@ -71,3 +71,13 @@ export const LANGUAGE_KEY = "cb:language";
 export const DONATE: { name: string; url: string }[] = [
   { name: "GitHub Sponsors", url: "https://github.com/sponsors/rafaels-dev" },
 ];
+
+/**
+ * The contact form posts here: the Worker in `contact/` checks the Turnstile
+ * token and sends the e-mail. The sitekey is public by design; the address the
+ * messages go to is only in the Worker's secrets.
+ */
+export const CONTACT = {
+  endpoint: "https://api.counter.bike/contact",
+  sitekey: "0x4AAAAAAGrFO6prLTaHfESM",
+};

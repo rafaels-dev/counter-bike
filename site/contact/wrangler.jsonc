@@ -1,0 +1,20 @@
+// The contact form's Worker (see README.md in this folder).
+// Secrets, set with `wrangler secret put` (never in this file):
+//   TURNSTILE_SECRET  the Turnstile widget's secret
+//   CONTACT_TO        where messages go (comma-separated, verified Email Routing destinations)
+//   CONTACT_CC        copy (optional, same rule)
+{
+  "name": "counter-bike-contact",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "api.counter.bike", "custom_domain": true }],
+  "workers_dev": false,
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["contato@counter.bike"] }],
+  "ratelimits": [{ "name": "RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://counter.bike,https://www.counter.bike",
+    "TURNSTILE_HOSTNAMES": "counter.bike,www.counter.bike",
+    "CONTACT_FROM": "contato@counter.bike"
+  },
+  "observability": { "enabled": true }
+}

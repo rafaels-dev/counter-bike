@@ -30,6 +30,7 @@ export function Nav({ locale, t, page }: Props) {
               <li><a href={pagePath(locale, "contributors")} aria-current={page === "contributors" ? "page" : undefined}>{t.footer.contributors}</a></li>
               <li><a href={pagePath(locale, "download")} aria-current={page === "download" ? "page" : undefined}>{t.nav.download}</a></li>
               <li><a href={pagePath(locale, "donate")} aria-current={page === "donate" ? "page" : undefined}>{t.nav.donate}</a></li>
+              <li><a href={pagePath(locale, "contact")} aria-current={page === "contact" ? "page" : undefined}>{t.nav.contact}</a></li>
               <li><a href={LINKS.repo}>{t.nav.source}</a></li>
             </ul>
           </details>
@@ -70,6 +71,7 @@ export function Footer({ locale, t, page }: Props) {
             <li><a href={pagePath(locale, "donate")}>{t.nav.donate}</a></li>
             <li><a href={pagePath(locale, "contributors")}>{t.footer.contributors}</a></li>
             <li><a href={pagePath(locale, "credits")}>{t.footer.credits}</a></li>
+            <li><a href={pagePath(locale, "contact")}>{t.nav.contact}</a></li>
             <li><a href={LINKS.repo}>{t.footer.source}</a></li>
           </ul>
           <ul aria-label={t.footer.languages}>

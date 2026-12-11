@@ -13,6 +13,7 @@
     "language": "Sprache",
     "download": "Herunterladen",
     "donate": "Spenden",
+    "contact": "Kontakt",
     "menu": "Menü"
   },
   "hero": {
@@ -254,5 +255,31 @@
     "join": "Sie haben eine Straße gezählt, einen Fehler behoben oder einen Bildschirm übersetzt? Ihr Name gehört hierher.",
     "joinLink": "So können Sie mitmachen",
     "portrait": "Porträt von {name}"
+  },
+  "contact": {
+    "title": "Schreib uns",
+    "lead": "Fragen, eine Straße, die du zählen willst, ein Fehler, eine Zusammenarbeit: Schick eine Nachricht, die Maintainer antworten per E-Mail.",
+    "name": "Dein Name",
+    "email": "Deine E-Mail",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet…",
+    "sent": "Nachricht gesendet. Wir antworten an die angegebene E-Mail-Adresse.",
+    "privacy": "Deine E-Mail wird nur für die Antwort verwendet. Die Prüfung oben ist Cloudflare Turnstile und hält Bots fern.",
+    "issues": "Fehler gefunden oder eine Funktion gewünscht? Ein öffentliches Issue hilft allen mit derselben Frage.",
+    "issuesLink": "Issue auf GitHub eröffnen",
+    "errors": {
+      "name": "Gib deinen Namen ein.",
+      "email": "Diese E-Mail-Adresse sieht nicht richtig aus.",
+      "message": "Schreib eine Nachricht mit mindestens 10 Zeichen.",
+      "captcha": "Die Bot-Prüfung hat nicht geklappt. Warte, bis sie fertig ist, und versuch es erneut.",
+      "rate": "Zu viele Nachrichten in kurzer Zeit. Warte eine Minute und versuch es erneut.",
+      "send": "Die Nachricht konnte nicht gesendet werden. Versuch es in ein paar Minuten erneut.",
+      "network": "Keine Verbindung zum Server. Prüf deine Internetverbindung und versuch es erneut.",
+      "size": "Die Nachricht ist zu lang.",
+      "form": "Die Nachricht konnte nicht gelesen werden. Versuch es erneut.",
+      "origin": "Dieses Formular funktioniert nur auf counter.bike.",
+      "method": "Die Nachricht konnte nicht gesendet werden. Versuch es erneut."
+    }
   }
 }

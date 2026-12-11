@@ -13,6 +13,7 @@
     "language": "Taal",
     "download": "Downloaden",
     "donate": "Doneren",
+    "contact": "Contact",
     "menu": "Menu"
   },
   "hero": {
@@ -254,5 +255,31 @@
     "join": "Een straat geteld, een fout opgelost of een scherm vertaald? Jouw naam hoort hier.",
     "joinLink": "Bekijk hoe je kunt bijdragen",
     "portrait": "Portret van {name}"
+  },
+  "contact": {
+    "title": "Schrijf ons",
+    "lead": "Vragen, een straat die je wilt tellen, een fout, een samenwerking: stuur een bericht en de beheerders antwoorden per e-mail.",
+    "name": "Je naam",
+    "email": "Je e-mail",
+    "message": "Bericht",
+    "send": "Bericht versturen",
+    "sending": "Versturen…",
+    "sent": "Bericht verstuurd. We antwoorden op het e-mailadres dat je opgaf.",
+    "privacy": "Je e-mail wordt alleen gebruikt om je te antwoorden. De controle hierboven is Cloudflare Turnstile, die bots tegenhoudt.",
+    "issues": "Een fout gevonden of een functie gewenst? Een openbare issue helpt iedereen met dezelfde vraag.",
+    "issuesLink": "Een issue openen op GitHub",
+    "errors": {
+      "name": "Vul je naam in.",
+      "email": "Dat e-mailadres lijkt niet te kloppen.",
+      "message": "Schrijf een bericht van minstens 10 tekens.",
+      "captcha": "De botcontrole is niet gelukt. Wacht tot die klaar is en probeer het opnieuw.",
+      "rate": "Te veel berichten in korte tijd. Wacht een minuut en probeer het opnieuw.",
+      "send": "Het bericht kon niet worden verstuurd. Probeer het over een paar minuten opnieuw.",
+      "network": "Geen verbinding met de server. Controleer je internet en probeer het opnieuw.",
+      "size": "Het bericht is te lang.",
+      "form": "Het bericht kon niet worden gelezen. Probeer het opnieuw.",
+      "origin": "Dit formulier werkt alleen op counter.bike.",
+      "method": "Het bericht kon niet worden verstuurd. Probeer het opnieuw."
+    }
   }
 }

@@ -13,6 +13,7 @@
     "language": "Sprog",
     "download": "Download",
     "donate": "Doner",
+    "contact": "Kontakt",
     "menu": "Menu"
   },
   "hero": {
@@ -254,5 +255,31 @@
     "join": "Har du talt en gade, rettet en fejl eller oversat en skærm? Dit navn hører til her.",
     "joinLink": "Se, hvordan du kan bidrage",
     "portrait": "Portræt af {name}"
+  },
+  "contact": {
+    "title": "Skriv til os",
+    "lead": "Spørgsmål, en gade du vil tælle, en fejl, et samarbejde: send en besked, så svarer vedligeholderne på e-mail.",
+    "name": "Dit navn",
+    "email": "Din e-mail",
+    "message": "Besked",
+    "send": "Send besked",
+    "sending": "Sender…",
+    "sent": "Beskeden er sendt. Vi svarer på den e-mail, du har angivet.",
+    "privacy": "Din e-mail bruges kun til at svare dig. Kontrollen ovenfor er Cloudflare Turnstile, som holder bots ude.",
+    "issues": "Har du fundet en fejl eller ønsker du en funktion? Et offentligt issue hjælper alle med samme spørgsmål.",
+    "issuesLink": "Opret et issue på GitHub",
+    "errors": {
+      "name": "Skriv dit navn.",
+      "email": "Den e-mailadresse ser ikke rigtig ud.",
+      "message": "Skriv en besked på mindst 10 tegn.",
+      "captcha": "Bot-kontrollen gik ikke igennem. Vent til den er færdig, og prøv igen.",
+      "rate": "For mange beskeder på kort tid. Vent et minut, og prøv igen.",
+      "send": "Beskeden kunne ikke sendes. Prøv igen om et par minutter.",
+      "network": "Ingen forbindelse til serveren. Tjek din internetforbindelse, og prøv igen.",
+      "size": "Beskeden er for lang.",
+      "form": "Beskeden kunne ikke læses. Prøv igen.",
+      "origin": "Denne formular virker kun på counter.bike.",
+      "method": "Beskeden kunne ikke sendes. Prøv igen."
+    }
   }
 }

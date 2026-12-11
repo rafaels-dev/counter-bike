@@ -13,6 +13,7 @@
     "language": "Language",
     "download": "Download",
     "donate": "Donate",
+    "contact": "Contact",
     "menu": "Menu"
   },
   "hero": {
@@ -254,5 +255,31 @@
     "join": "Counted a street, fixed a bug or translated a screen? Your name belongs here.",
     "joinLink": "See how to contribute",
     "portrait": "Portrait of {name}"
+  },
+  "contact": {
+    "title": "Write to us",
+    "lead": "Questions, a street you want to count, a bug, a partnership: send a message and the maintainers answer by e-mail.",
+    "name": "Your name",
+    "email": "Your e-mail",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "sent": "Message sent. We will answer at the e-mail you gave.",
+    "privacy": "Your e-mail is used only to answer you. The check above is Cloudflare Turnstile, which keeps bots out.",
+    "issues": "Found a bug or want a feature? Public issues help everyone who has the same question.",
+    "issuesLink": "Open an issue on GitHub",
+    "errors": {
+      "name": "Write your name.",
+      "email": "That e-mail address does not look right.",
+      "message": "Write a message of at least 10 characters.",
+      "captcha": "The anti-bot check did not pass. Wait for it to finish and try again.",
+      "rate": "Too many messages in a short time. Wait a minute and try again.",
+      "send": "The message could not be sent. Try again in a few minutes.",
+      "network": "No connection to the server. Check your internet and try again.",
+      "size": "The message is too long.",
+      "form": "The message could not be read. Try again.",
+      "origin": "This form only works on counter.bike.",
+      "method": "The message could not be sent. Try again."
+    }
   }
 }

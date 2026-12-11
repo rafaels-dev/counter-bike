@@ -145,7 +145,7 @@ main { display: block; }
 .foot a:hover { color: var(--color-accent); }
 .foot li a { display: inline-flex; align-items: center; min-height: 44px; }
 
-/* ---------- sub-pages: download, credits, donate ---------- */
+/* ---------- sub-pages: download, credits, donate, contact ---------- */
 
 .sub { padding-top: var(--space-2xl); }
 .sub__grid { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--space-3xl) var(--gap-columns); align-items: end; }
@@ -159,6 +159,19 @@ main { display: block; }
 .pix__qr { justify-self: center; width: min(100%, 15rem); background: #fff; }
 .pix__qr svg { display: block; width: 100%; height: auto; }
 .pix__key { display: block; margin-top: var(--space-3xs); color: var(--color-paper); overflow-wrap: anywhere; }
+.contact { gap: var(--space-lg); background: var(--color-paper-3); }
+.contact label { display: grid; gap: var(--space-xs); font-weight: 800; }
+.contact input, .contact textarea { width: 100%; min-height: 48px; padding: var(--space-sm) var(--space-md); border: var(--rule-bar) solid var(--color-ink); border-radius: 0; background: var(--color-paper-3); color: var(--color-ink); font-weight: 400; }
+.contact textarea { resize: vertical; min-height: 10rem; line-height: 1.55; }
+.contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.contact .btn { justify-self: start; }
+.contact .btn:disabled { cursor: progress; opacity: 0.7; }
+.contact__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact__captcha { min-height: 65px; }
+.contact__status { min-height: 1.55em; font-weight: 800; }
+.contact__status[data-tone="ok"] { color: var(--color-success); }
+.contact__status[data-tone="error"] { color: var(--color-error); }
+.contact .small { text-align: left; }
 .licence { justify-items: start; gap: var(--space-lg); padding: var(--space-2xl); }
 .licence { margin-bottom: var(--space-3xl); }
 .licence p { max-width: 65ch; }

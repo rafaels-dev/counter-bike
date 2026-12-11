@@ -5,6 +5,7 @@ import { CREDITS } from "@/lib/credits";
 import type { Release } from "@/lib/release";
 import { DONATE, LINKS, type Locale, type Messages, pagePath } from "@/lib/site";
 import { Footer, Nav } from "./Chrome";
+import { ContactForm } from "./ContactForm";
 import { Download } from "./Download";
 import { PixCopy } from "./PixCopy";
 
@@ -176,6 +177,31 @@ export async function DonatePage({ locale, t }: Props) {
         </div>
       </main>
       <Footer locale={locale} t={t} page="donate" />
+    </>
+  );
+}
+
+/** A form that sends an e-mail to the maintainers, behind Turnstile. */
+export function ContactPage({ locale, t }: Props) {
+  return (
+    <>
+      <Nav locale={locale} t={t} page="contact" />
+      <main id="main" className="sub">
+        <div className="container sub__grid sub__grid--top">
+          <div className="hero__text">
+            <h1>{t.contact.title}</h1>
+            <p className="lead">{t.contact.lead}</p>
+          </div>
+          <ContactForm locale={locale} t={t.contact} />
+          <ul className="notes">
+            <li>{t.contact.issues}</li>
+            <li>
+              <a href={LINKS.issues}>{t.contact.issuesLink}</a>
+            </li>
+          </ul>
+        </div>
+      </main>
+      <Footer locale={locale} t={t} page="contact" />
     </>
   );
 }
