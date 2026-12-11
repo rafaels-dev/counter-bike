@@ -66,6 +66,13 @@ test("sends a valid message to the secret addresses with Reply-To the visitor", 
   assert.deepEqual(sent[0].replyTo, { email: "ana@example.org", name: "Ana" });
   assert.equal(sent[0].from.email, "contato@counter.bike");
   assert.match(sent[0].text, /minha cidade/);
+  assert.match(sent[0].text, /Celular: não informado/);
+});
+
+test("an optional mobile number in E.164 goes into the e-mail", async () => {
+  const r = await worker.fetch(post({ phone: "+5531991234567" }), env());
+  assert.equal(r.status, 200);
+  assert.match(sent[0].text, /Celular: \+5531991234567/);
 });
 
 test("refuses a failed, wrong-action or wrong-host Turnstile token", async () => {
@@ -114,6 +121,9 @@ test("bad fields", async () => {
     [{ name: "" }, "name"],
     [{ email: "not-an-email" }, "email"],
     [{ email: "a@b.c\r\nBcc: x@y.z" }, "email"],
+    [{ phone: "31991234567" }, "phone"],
+    [{ phone: "+55 abc" }, "phone"],
+    [{ phone: "+5531\nBcc: x" }, "phone"],
     [{ message: "oi" }, "message"],
     [{ message: "x".repeat(5001) }, "message"],
   ]) {
@@ -132,5 +142,5 @@ test("a send failure answers 502", async () => {
 test("oneLine and readFields clean header injection", () => {
   assert.equal(oneLine("Ana\r\nBcc: x@y.z"), "Ana Bcc: x@y.z");
   const form = new URLSearchParams({ name: "Ana\nX", email: "ANA@Example.org", message: "linha 1\r\nlinha 2 ok" });
-  assert.deepEqual(readFields(form), { name: "Ana X", email: "ana@example.org", message: "linha 1\nlinha 2 ok", language: "" });
+  assert.deepEqual(readFields(form), { name: "Ana X", email: "ana@example.org", phone: "", message: "linha 1\nlinha 2 ok", language: "" });
 });

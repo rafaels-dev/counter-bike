@@ -230,6 +230,8 @@
       "copy": "Copiar código Pix",
       "copied": "Código copiado"
     },
+    "listed": "¿Donaste y quieres aparecer en la lista de contribuidores?",
+    "listedLink": "Envíanos un mensaje por el formulario de contacto.",
     "uses": [
       {
         "title": "Tarjetas gráficas",
@@ -261,6 +263,10 @@
     "lead": "Dudas, una calle que quieres contar, un error, una colaboración: envía un mensaje y los responsables te contestan por correo.",
     "name": "Tu nombre",
     "email": "Tu correo",
+    "phone": "Móvil (opcional)",
+    "phoneHint": "Elige el país; el número sigue su formato.",
+    "country": "País",
+    "international": "Internacional",
     "message": "Mensaje",
     "send": "Enviar mensaje",
     "sending": "Enviando…",
@@ -279,7 +285,8 @@
       "size": "El mensaje es demasiado largo.",
       "form": "No se pudo leer el mensaje. Inténtalo de nuevo.",
       "origin": "Este formulario solo funciona en counter.bike.",
-      "method": "No se pudo enviar el mensaje. Inténtalo de nuevo."
+      "method": "No se pudo enviar el mensaje. Inténtalo de nuevo.",
+      "phone": "Ese número de móvil no está completo para el país elegido."
     }
   }
 }

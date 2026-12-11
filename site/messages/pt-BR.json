@@ -230,6 +230,8 @@
       "copy": "Copiar código Pix",
       "copied": "Código copiado"
     },
+    "listed": "Doou e quer aparecer na lista de contribuidores?",
+    "listedLink": "Mande uma mensagem pelo formulário de contato.",
     "uses": [
       {
         "title": "Placas de vídeo",
@@ -261,6 +263,10 @@
     "lead": "Dúvidas, uma rua que você quer contar, um erro, uma parceria: mande uma mensagem e os mantenedores respondem por e-mail.",
     "name": "Seu nome",
     "email": "Seu e-mail",
+    "phone": "Celular (opcional)",
+    "phoneHint": "Escolha o país; o número segue o formato de lá.",
+    "country": "País",
+    "international": "Internacional",
     "message": "Mensagem",
     "send": "Enviar mensagem",
     "sending": "Enviando…",
@@ -279,7 +285,8 @@
       "size": "A mensagem está longa demais.",
       "form": "Não foi possível ler a mensagem. Tente de novo.",
       "origin": "Este formulário só funciona em counter.bike.",
-      "method": "Não foi possível enviar a mensagem. Tente de novo."
+      "method": "Não foi possível enviar a mensagem. Tente de novo.",
+      "phone": "Esse número de celular não está completo para o país escolhido."
     }
   }
 }

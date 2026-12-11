@@ -172,6 +172,16 @@ main { display: block; }
 .contact__status[data-tone="ok"] { color: var(--color-success); }
 .contact__status[data-tone="error"] { color: var(--color-error); }
 .contact .small { text-align: left; }
+.contact__field { display: grid; gap: var(--space-xs); }
+.contact__field > label { font-weight: 800; }
+.contact__field .small { text-align: left; }
+.contact__phone { --PhoneInputCountryFlag-height: 1.1em; --PhoneInputCountryFlag-borderColor: var(--color-ink); --PhoneInput-color--focus: var(--color-focus); --PhoneInputCountrySelectArrow-opacity: 1; display: flex; align-items: stretch; gap: 0; }
+.contact__phone .PhoneInputCountry { margin: 0; padding: 0 var(--space-sm); border: var(--rule-bar) solid var(--color-ink); border-right: 0; background: var(--color-paper-2); }
+.contact__phone .PhoneInputCountry:focus-within { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.contact__phone .PhoneInputInput { flex: 1; min-width: 0; }
+.pix__listed { padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-ink-rule); }
+.pix__listed a { font-weight: 800; color: var(--color-accent-2); }
+.pix__listed a:hover { color: var(--color-paper); }
 .licence { justify-items: start; gap: var(--space-lg); padding: var(--space-2xl); }
 .licence { margin-bottom: var(--space-3xl); }
 .licence p { max-width: 65ch; }
@@ -206,9 +216,13 @@ main { display: block; }
 
 /* ---------- smaller screens ---------- */
 
-@media (max-width: 60rem) {
+/* The bar's links need ~1000px in German; below that they move into the menu. */
+@media (max-width: 72rem) {
   .nav__links { display: none; }
   .menu { display: block; }
+}
+
+@media (max-width: 60rem) {
   .people { grid-template-columns: minmax(0, 1fr); }
   .nav__bar { gap: var(--space-md); padding-left: var(--space-md); }
   .hero { padding-top: var(--space-2xl); }

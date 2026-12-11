@@ -11,6 +11,8 @@
 const SITEVERIFY = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 export const ACTION = "contact";
 export const LIMITS = { name: 100, email: 254, message: 5000, minMessage: 10, body: 32 * 1024 };
+/** E.164, as the form sends it (the country mask is applied in the browser by libphonenumber). */
+const PHONE_RE = /^\+[1-9]\d{6,14}$/;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 
 function list(value) {
@@ -55,10 +57,12 @@ export function readFields(form) {
     .replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, "")
     .trim();
   const language = oneLine(form.get("language")).slice(0, 10);
+  const phone = oneLine(form.get("phone")).replace(/[\s().-]/g, "");
   if (!name || name.length > LIMITS.name) return { error: "name" };
   if (email.length > LIMITS.email || !EMAIL_RE.test(email)) return { error: "email" };
+  if (phone && !PHONE_RE.test(phone)) return { error: "phone" };
   if (message.length < LIMITS.minMessage || message.length > LIMITS.message) return { error: "message" };
-  return { name, email, message, language };
+  return { name, email, phone, message, language };
 }
 
 async function siteverify(env, token, ip) {
@@ -132,6 +136,7 @@ export default {
       "",
       "--",
       `${fields.name} <${fields.email}>`,
+      `Celular: ${fields.phone || "não informado"}`,
       `Idioma do site: ${fields.language || "?"}`,
       `Enviado pelo formulário de contato de counter.bike (${origin}).`,
     ].join("\n");

@@ -29,19 +29,30 @@ A message is sent only when, in this order:
    once, so the form resets the widget after every try;
 6. the honeypot field `website` is empty (bots fill it). If not, it answers
    "sent" and drops the message;
-7. name (1–100), e-mail (valid, up to 254) and message (10–5000 characters)
-   are valid. Control characters are stripped and the name and e-mail become a
+7. name (1–100), e-mail (valid, up to 254), mobile (optional; if given, E.164:
+   `+` and 7–15 digits) and message (10–5000 characters) are valid. Control characters are stripped and the name and e-mail become a
    single line, so nothing can be injected into the e-mail headers.
 
 It then sends one plain-text e-mail to `CONTACT_TO`, with a copy to
 `CONTACT_CC`, `Reply-To` set to the visitor (so "Reply" answers them) and the
 subject `[counter.bike] Contato de <name>`. The body is the message followed by
-the name, the e-mail and the language of the page it was sent from.
+the name, the e-mail, the mobile number (or "não informado") and the language
+of the page it was sent from.
+
+The mobile field in the form is `react-phone-number-input`: a country dropdown
+with flags (bundled with the site, not loaded from another server) and the
+number typed in that country's format. The masks and the validity check come
+from `libphonenumber-js`, a port of Google's libphonenumber, so they follow
+each country's numbering plan. The browser refuses an incomplete number before
+sending (error `phone`) and sends it as E.164 (`+5531991234567`); the Worker
+checks the E.164 shape again. Country names are in the page language, from the
+browser's `Intl.DisplayNames`; the starting country follows the page language
+(`DEFAULT_COUNTRY` in `ContactForm.tsx`: pt-BR → Brazil, en → United States…).
 
 Answers are JSON: `{ "ok": true }` or `{ "ok": false, "error": "<code>" }`.
 The codes are the keys of `contact.errors` in `messages/*.json`, which the form
 shows translated: `origin`, `method`, `size`, `rate`, `form`, `captcha`,
-`name`, `email`, `message`, `send` (plus `network`, set by the form itself when
+`name`, `email`, `phone`, `message`, `send` (plus `network`, set by the form itself when
 the Worker cannot be reached).
 
 ## Variables, secrets and bindings
@@ -100,7 +111,8 @@ npm test          # from site/: node --test on worker.test.mjs (no Cloudflare ne
 
 They cover a good message, a refused token (failed, wrong action, wrong
 hostname, missing, Siteverify down), another origin, other methods and paths,
-the rate limit, the honeypot, bad fields, header injection and a failed send.
+the rate limit, the honeypot, bad fields (mobile included), header injection
+and a failed send.
 
 To try the real form from `npm run dev` (http://127.0.0.1:3100), the Worker
 must temporarily accept that origin and hostname: add `http://127.0.0.1:3100`

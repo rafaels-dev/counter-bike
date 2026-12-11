@@ -230,6 +230,8 @@
       "copy": "Copy Pix code",
       "copied": "Code copied"
     },
+    "listed": "Donated and want to be on the contributors list?",
+    "listedLink": "Send us a message through the contact form.",
     "uses": [
       {
         "title": "Graphics cards",
@@ -261,6 +263,10 @@
     "lead": "Questions, a street you want to count, a bug, a partnership: send a message and the maintainers answer by e-mail.",
     "name": "Your name",
     "email": "Your e-mail",
+    "phone": "Mobile (optional)",
+    "phoneHint": "Pick the country; the number follows its format.",
+    "country": "Country",
+    "international": "International",
     "message": "Message",
     "send": "Send message",
     "sending": "Sending…",
@@ -279,7 +285,8 @@
       "size": "The message is too long.",
       "form": "The message could not be read. Try again.",
       "origin": "This form only works on counter.bike.",
-      "method": "The message could not be sent. Try again."
+      "method": "The message could not be sent. Try again.",
+      "phone": "That mobile number is not complete for the chosen country."
     }
   }
 }
