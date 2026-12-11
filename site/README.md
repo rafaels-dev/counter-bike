@@ -48,7 +48,7 @@ Besides the home page, every language has `/download/`, `/contributors/`,
   `https://api.counter.bike/contact` (`contact/`, see its README) that checks
   the token and sends the e-mail. Endpoint and sitekey in `CONTACT`
   (`lib/site.ts`); the addresses the messages go to are only in the Worker's
-  secrets, never in the site or the repository.
+  secrets (`CONTACT_TO`, `CONTACT_CC`), never in the site or the repository.
 
 ## Pictures
 
@@ -63,6 +63,12 @@ Project `counter-bike` on Vercel, linked to this repository with root directory
 `site`; a push to `main` publishes. The domain's DNS is at Cloudflare (two `A`
 records and the `www` CNAME, not proxied). `vercel.json` sends the old `/pt-br/`
 addresses to the root.
+
+The contact form's Worker is **not** part of this deploy: it runs on Cloudflare
+at `api.counter.bike` and is deployed with `wrangler deploy` from `contact/`.
+The same zone has Email Routing on (MX and SPF records for `counter.bike`),
+which the Worker uses to send the messages. Its variables, secrets and setup
+are explained in [`contact/README.md`](contact/README.md).
 
 ## Design system
 
